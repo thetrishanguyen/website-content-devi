@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEVI Natural Living — Nội dung Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4ee;
+  --ink: #1e1b14;
+  --ink2: #5a5446;
+  --grn: #2d6a4f;
+  --grn-lt: #e8f2ec;
+  --erth: #7c5828;
+  --erth-lt: #f5ede0;
+  --brd: #ddd9cf;
+  --serif: 'Cormorant Garamond', serif;
+  --sans: 'DM Sans', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.7; }
+
+/* PRINT HEADER */
+.doc-header {
+  background: var(--grn);
+  color: #fff;
+  padding: 32px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.doc-logo { font-family: var(--serif); font-size: 26px; letter-spacing: .04em; }
+.doc-meta { font-size: 11px; opacity: .75; text-align: right; line-height: 1.8; }
+
+/* SECTION WRAPPER */
+.section {
+  border-bottom: 1px solid var(--brd);
+  padding: 40px 48px;
+}
+.section:last-child { border: none; }
+
+/* SECTION LABELS */
+.sec-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+.tag-grn { background: var(--grn-lt); color: var(--grn); }
+.tag-erth { background: var(--erth-lt); color: var(--erth); }
+.tag-neutral { background: #ebe8e0; color: var(--ink2); }
+
+.sec-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+.sec-sub {
+  font-size: 12px;
+  color: var(--ink2);
+  margin-bottom: 20px;
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+/* COPY BLOCK */
+.copy-block {
+  background: #fff;
+  border: 1px solid var(--brd);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+}
+.copy-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.copy-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--brd);
+}
+.copy-text {
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.8;
+}
+.copy-text.headline {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.35;
+  font-weight: 400;
+}
+.copy-text.italic {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--grn);
+  line-height: 1.6;
+}
+
+/* NOTE */
+.note {
+  background: var(--grn-lt);
+  border-left: 3px solid var(--grn);
+  padding: 10px 16px;
+  font-size: 11px;
+  color: var(--ink2);
+  border-radius: 0 6px 6px 0;
+  margin-top: 6px;
+  line-height: 1.7;
+}
+.note strong { color: var(--grn); }
+
+/* GRID */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+/* PRODUCT CARD */
+.prod-card {
+  background: #fff;
+  border: 1px solid var(--brd);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.prod-name { font-weight: 600; font-size: 13px; color: var(--ink); margin-bottom: 4px; }
+.prod-origin { font-size: 10px; color: var(--ink2); margin-bottom: 6px; }
+.prod-story { font-size: 11.5px; color: var(--ink2); line-height: 1.7; border-top: 1px solid var(--brd); padding-top: 8px; margin-top: 8px; font-style: italic; }
+.prod-benefits { font-size: 11px; color: var(--ink); line-height: 1.7; }
+.prod-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-bottom: 6px;
+}
+.pt-home { background: #e8f0ed; color: #2d6a4f; }
+.pt-skin { background: #f5e8ec; color: #7c2840; }
+.pt-oil { background: var(--erth-lt); color: var(--erth); }
+.pt-other { background: #ede8f5; color: #4a2d7c; }
+
+/* DIVIDER */
+.div { height: 1px; background: var(--brd); margin: 20px 0; }
+
+/* PAGE NAV */
+.page-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 20px 48px;
+  background: #fff;
+  border-bottom: 1px solid var(--brd);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+.page-nav a {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink2);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--brd);
+  transition: all .15s;
+}
+.page-nav a:hover { background: var(--grn); color: #fff; border-color: var(--grn); }
+
+/* MILESTONE */
+.milestone {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: .5px solid var(--brd);
+}
+.milestone:last-child { border: none; }
+.ms-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--grn-lt);
+  color: var(--grn);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.ms-text { font-size: 12px; color: var(--ink); line-height: 1.7; }
+.ms-text strong { color: var(--grn); }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div>
+    <div class="doc-logo">DEVI Natural Living</div>
+    <div style="font-size:12px;opacity:.8;margin-top:4px;font-family:'DM Sans',sans-serif">Nội dung Website — Phiên bản 1.0</div>
+  </div>
+  <div class="doc-meta">
+    Tổng hợp từ dữ liệu chiến lược & danh mục sản phẩm Đợt 01<br>
+    Bao gồm: 8 section chính · 22 SKU sản phẩm<br>
+    Ngôn ngữ: Tiếng Việt
+  </div>
+</div>
+
+<nav class="page-nav">
+  <a href="#hero">Hero</a>
+  <a href="#about">About</a>
+  <a href="#ecosystem">Hệ sinh thái</a>
+  <a href="#commitment">Cam kết</a>
+  <a href="#classes">Workshop & Retreat</a>
+  <a href="#products">Sản phẩm</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#faq">FAQ</a>
+  <a href="#cta">CTA</a>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1: HERO
+═══════════════════════════════════════════ -->
+<div class="section" id="hero">
+  <span class="sec-tag tag-grn">Trang chủ · Hero Section</span>
+  <div class="sec-title">Hero — Màn hình đầu tiên</div>
+  <div class="sec-sub">Phần đầu tiên khách hàng nhìn thấy. Cần truyền được cảm xúc và định vị thương hiệu chỉ trong 1–2 giây.</div>
+
+  <div class="copy-block">
+    <div class="copy-label">Tiêu đề chính (Headline)</div>
+    <div class="copy-text headline">Sống Thuận Tự Nhiên —<br>Từ Thói Quen Nhỏ Nhất Đến Sự Chuyển Hoá Sâu Sắc</div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-label">Phụ đề (Subheadline)</div>
+    <div class="copy-text">DEVI là hệ sinh thái sống lành được tạo ra từ đất, từ bàn tay người dân bản địa, và từ tình yêu với những gì thuần tự nhiên nhất. Chúng tôi không bán sản phẩm đơn lẻ — chúng tôi đồng hành cùng bạn trong hành trình tái kết nối với cơ thể, với tâm trí và với thiên nhiên.</div>
+  </div>
+
+  <div class="g2">
+    <div class="copy-block">
+      <div class="copy-label">CTA Button 1 (chính)</div>
+      <div class="copy-text" style="font-weight:600">Khám phá Sản phẩm</div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-label">CTA Button 2 (phụ)</div>
+      <div class="copy-text" style="font-weight:600">Tham gia Workshop →</div>
+    </div>
+  </div>
+
+  <div class="note"><strong>Gợi ý hình ảnh Hero:</strong> Ảnh thực tế — bó thảo mộc từ Đà Lạt, chai lọ thuỷ tinh nâu trên nền tre/gỗ, hoặc không gian workshop với ánh sáng tự nhiên. Tránh dùng ảnh stock generic của yoga.</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2: ABOUT / VỀ DEVI
+═══════════════════════════════════════════ -->
+<div class="section" id="about">
+  <span class="sec-tag tag-grn">About · Về DEVI</span>
+  <div class="sec-title">Về DEVI — Câu chuyện thương hiệu</div>
+  <div class="sec-sub">Xuất hiện ở nhiều vị trí: trang chủ (tóm tắt), trang About (đầy đủ). Cung cấp cả 2 phiên bản dưới đây.</div>
+
+  <div class="copy-block">
+    <div class="copy-label">Phiên bản ngắn — Trang chủ (3–4 dòng)</div>
+    <div class="copy-text">DEVI được sinh ra từ một câu hỏi giản dị: <em>"Liệu chúng ta có thể sống tốt hơn, mà không cần phải dùng những thứ không thực sự biết có gì bên trong?"</em>
+    <br><br>
+    Chúng tôi là Prema và Vinayaki — hai người đồng hành xây dựng một hệ sinh thái sống thuận tự nhiên, nơi mỗi sản phẩm đều có câu chuyện, mỗi nguyên liệu đều có nguồn gốc rõ ràng, và mỗi trải nghiệm đều được thiết kế để bạn <em>cảm nhận được sự thay đổi thật sự</em>.</div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-label">Phiên bản đầy đủ — Trang About</div>
+    <div class="copy-text">
+      <strong>DEVI — Không phải một thương hiệu. Là một hành trình.</strong>
+      <br><br>
+      Chúng tôi không bắt đầu bằng cách lập kế hoạch kinh doanh. Chúng tôi bắt đầu bằng cách <em>sống</em> — và nhận ra rằng hầu hết những thứ được gắn mác "tự nhiên" trên thị trường không thực sự clean như những gì được viết trên bao bì.
+      <br><br>
+      DEVI Natural Living là hệ sinh thái sống lành duy nhất tại Việt Nam xây dựng hành trình khép kín: từ <strong>Sản phẩm thuần tự nhiên</strong> → <strong>Workshop</strong> → <strong>Retreat</strong> → <strong>Cộng đồng</strong>. Không phải để bán thêm hàng — mà để đồng hành cùng bạn qua từng giai đoạn thay đổi thật sự.
+      <br><br>
+      Mỗi nguyên liệu của DEVI đều có địa chỉ. Quả bồ hòn từ Quảng Trị và Đắk Lắk, dừa già từ Bến Tre, sả chanh trồng trên farm vùng núi, hoa hồng nhung cổ từ miền Bắc, thảo mộc sấy lạnh thủ công từ Đà Lạt. Không phải vì nó nghe hay — mà vì đó là cách duy nhất để đảm bảo sản phẩm <em>thực sự</em> tốt cho bạn.
+      <br><br>
+      Và quan trọng hơn: mỗi sản phẩm chúng tôi tạo ra đều gắn với sinh kế của người dân bản địa — những người đã trồng, thu hoạch và chế tác bằng đôi tay của họ, theo cách mà thiên nhiên vẫn luôn vận hành: chậm, có ý thức, và không phá huỷ những gì nuôi dưỡng chúng ta.
+    </div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-label">Số liệu nổi bật (Stats Section)</div>
+    <div class="g2">
+      <div>
+        <div class="copy-text"><strong style="font-size:24px;font-family:'Cormorant Garamond',serif;color:#2d6a4f">22+</strong><br>SKU sản phẩm thuần tự nhiên, Đợt 01</div>
+      </div>
+      <div>
+        <div class="copy-text"><strong style="font-size:24px;font-family:'Cormorant Garamond',serif;color:#2d6a4f">100%</strong><br>Nguyên liệu có nguồn gốc rõ ràng từ Việt Nam & quốc tế</div>
+      </div>
+      <div>
+        <div class="copy-text"><strong style="font-size:24px;font-family:'Cormorant Garamond',serif;color:#2d6a4f">4 tầng</strong><br>Hệ sinh thái Sản phẩm · Workshop · Retreat · Cộng đồng</div>
+      </div>
+      <div>
+        <div class="copy-text"><strong style="font-size:24px;font-family:'Cormorant Garamond',serif;color:#2d6a4f">Nói đi<br>đôi làm</strong><br>Bảo vệ hệ sinh thái — không phải khẩu hiệu</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3: HỆ SINH THÁI / 3 ICONS
+═══════════════════════════════════════════ -->
+<div class="section" id="ecosystem">
+  <span class="sec-tag tag-grn">Feature Section · 3 Giá trị cốt lõi</span>
+  <div class="sec-title">3 điều DEVI khác biệt</div>
+  <div class="sec-sub">Tương ứng với 3 icon block trên trang chủ: "Comfortable Place / Many Class Options / Professional Instructors" → thay bằng 3 giá trị thực của DEVI.</div>
+
+  <div class="g3">
+    <div class="copy-block">
+      <div class="copy-label">Icon Block 1</div>
+      <div class="copy-text">
+        <strong>Nguyên liệu có Địa chỉ</strong><br><br>
+        Mỗi thành phần trong sản phẩm DEVI đều có nguồn gốc cụ thể. Không phải "chiết xuất tự nhiên" chung chung — mà là bồ hòn từ Quảng Trị, dừa già từ Bến Tre, hoa hồng nhung cổ từ miền Bắc Việt Nam.
+      </div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-label">Icon Block 2</div>
+      <div class="copy-text">
+        <strong>Chuyển hoá — không chỉ Chăm sóc</strong><br><br>
+        DEVI không dừng lại ở sản phẩm. Hành trình của bạn tiếp tục qua Workshop, Retreat và một cộng đồng sống lành — nơi sự thay đổi thật sự xảy ra, từ bên trong ra.
+      </div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-label">Icon Block 3</div>
+      <div class="copy-text">
+        <strong>Có trách nhiệm với Đất & Người</strong><br><br>
+        Mỗi chai sản phẩm DEVI gắn với sinh kế của người dân bản địa và được tạo ra theo cách bảo vệ — không phá huỷ — hệ sinh thái tự nhiên nơi những nguyên liệu đó lớn lên.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4: CAM KẾT BẢO VỆ HỆ SINH THÁI
+═══════════════════════════════════════════ -->
+<div class="section" id="commitment">
+  <span class="sec-tag tag-grn">About · Cam kết · Section quan trọng</span>
+  <div class="sec-title">Cam kết của DEVI với Đất, Người & Hệ Sinh Thái</div>
+  <div class="sec-sub">Đây là phần brand story quan trọng nhất, thể hiện triết lý "nói đi đôi với làm" của DEVI. Có thể dùng trong trang About, trang chủ (dạng rút gọn), hoặc trang riêng.</div>
+
+  <div class="copy-block">
+    <div class="copy-label">Tiêu đề section</div>
+    <div class="copy-text headline">Từ Đất đến Tay bạn —<br>Một chuỗi giá trị có Trách nhiệm</div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-label">Đoạn mở</div>
+    <div class="copy-text italic">"Chúng tôi không lấy từ thiên nhiên. Chúng tôi cộng sinh với thiên nhiên."</div>
+    <div class="copy-text" style="margin-top:12px">Đằng sau mỗi chai sản phẩm DEVI là một quyết định có ý thức — về nguồn gốc nguyên liệu, về cách thu hoạch, về những con người đã tạo ra nó. Đây không phải câu chuyện chúng tôi kể để tiếp thị. Đây là cách chúng tôi vận hành, từ đầu đến cuối.</div>
+  </div>
+
+  <div class="div"></div>
+  <div style="font-size:12px;font-weight:700;color:var(--grn);margin-bottom:14px;letter-spacing:.03em">① HỖ TRỢ SINH KẾ NGƯỜI DÂN ĐỊA PHƯƠNG</div>
+
+  <div class="g2">
+    <div class="copy-block">
+      <div class="copy-label">Copy chính</div>
+      <div class="copy-text">Nguyên liệu của DEVI được thu mua trực tiếp từ người dân bản địa — những người trồng bồ hòn ở Quảng Trị và Đắk Lắk, người trồng dừa già ở Bến Tre, người trồng sả chanh và hoa hồng nhung cổ ở vùng núi và đồng bằng Bắc bộ.
+      <br><br>
+      Khi bạn mua một sản phẩm DEVI, bạn không chỉ chăm sóc bản thân — bạn đang giúp những người nông dân đó có nguồn thu nhập ổn định, không cần khai thác quá mức hay rời bỏ quê hương để mưu sinh.</div>
+    </div>
+    <div>
+      <div class="milestone">
+        <div class="ms-num">↗</div>
+        <div class="ms-text"><strong>Tạo sinh kế bền vững</strong> — Thu nhập ổn định từ việc trồng và thu hái có ý thức, không phụ thuộc vào khai thác tận diệt.</div>
+      </div>
+      <div class="milestone">
+        <div class="ms-num">📖</div>
+        <div class="ms-text"><strong>Giữ gìn tri thức bản địa</strong> — Những cách trồng trọt, thu hái thảo mộc là kinh nghiệm truyền đời. Hợp tác giúp những giá trị này không bị mai một.</div>
+      </div>
+      <div class="milestone">
+        <div class="ms-num">🔗</div>
+        <div class="ms-text"><strong>Chuỗi giá trị có trách nhiệm</strong> — Sản phẩm tốt cho người dùng <em>và</em> tốt cho người tạo ra nó, từ khâu trồng đến tay bạn.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+  <div style="font-size:12px;font-weight:700;color:var(--grn);margin-bottom:14px;letter-spacing:.03em">② BẢO VỆ HỆ THỰC VẬT & HỆ SINH THÁI TỰ NHIÊN</div>
+
+  <div class="copy-block">
+    <div class="copy-label">Copy chính</div>
+    <div class="copy-text">DEVI và các đối tác sản xuất cam kết trồng cây nguyên liệu theo nguyên tắc <strong>bảo vệ thảm thực vật</strong> — không phá vỡ hàng rào thực vật tự nhiên, không gây xói mòn đất, không làm tổn hại đến hệ cân bằng của những vùng sinh thái nơi nguyên liệu được trồng.
+    <br><br>
+    Điều này không chỉ là lựa chọn đạo đức — đây là điều kiện để đảm bảo nguồn nguyên liệu chất lượng cao, bền vững cho nhiều năm tới. Thiên nhiên khoẻ mạnh mới cho ra cây cỏ khoẻ mạnh. Cây cỏ khoẻ mạnh mới cho ra sản phẩm thực sự tốt cho bạn.</div>
+  </div>
+
+  <div class="g3">
+    <div class="copy-block" style="padding:14px">
+      <div class="copy-text"><strong style="color:var(--grn)">Giữ đất · Giữ nước</strong><br><span style="font-size:12px">Rễ cây giữ đất không bị trôi. Thảm phủ giữ ẩm và nuôi dưỡng vi sinh vật trong đất — để không cần hoá chất.</span></div>
+    </div>
+    <div class="copy-block" style="padding:14px">
+      <div class="copy-text"><strong style="color:var(--grn)">Bảo vệ đa dạng sinh học</strong><br><span style="font-size:12px">Thảm thực vật là ngôi nhà của ong, bướm, chim, côn trùng thụ phấn — những thứ giữ cho vườn cây tiếp tục ra hoa, ra quả.</span></div>
+    </div>
+    <div class="copy-block" style="padding:14px">
+      <div class="copy-text"><strong style="color:var(--grn)">Thu hoạch có ý thức</strong><br><span style="font-size:12px">Không thu hái kiểu "tận diệt". Cắt, hái đúng mùa, đúng lượng — để năm sau vẫn còn để dùng. Bền vững từ trong cách làm.</span></div>
+    </div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-label">Câu kết section — Tuyên ngôn</div>
+    <div class="copy-text italic">Đây không phải khẩu hiệu marketing. Đây là kim chỉ nam cho mọi quyết định của DEVI — từ việc chọn đối tác, chọn nguyên liệu, đến cách phát triển các dự án trong tương lai. Chúng tôi sẽ nói đi đôi với làm — và minh bạch với bạn về từng bước.</div>
+  </div>
+
+  <div class="note">
+    <strong>Ghi chú nội bộ:</strong> Phần này nên có ảnh thực tế từ farm/vùng trồng nguyên liệu — bó sả vừa thu hoạch, bàn tay người nông dân, cánh đồng bồ hòn, v.v. Hình thật sẽ tạo ra sức thuyết phục mà không ảnh stock nào làm được.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5: WORKSHOP & RETREAT (Classes)
+═══════════════════════════════════════════ -->
+<div class="section" id="classes">
+  <span class="sec-tag tag-grn">Classes · Workshop & Retreat</span>
+  <div class="sec-title">Workshop & Retreat</div>
+  <div class="sec-sub">Tương ứng với section "Classes" trên website. Thay các tên class yoga generic bằng workshop thực tế của DEVI.</div>
+
+  <div class="copy-block">
+    <div class="copy-label">Tiêu đề section</div>
+    <div class="copy-text headline">Trải nghiệm Sự Thay Đổi —<br>Không phải Nghe Giảng về Nó</div>
+    <div class="copy-text" style="margin-top:10px">Không ai thay đổi vì đọc một bài viết hay. Bạn thay đổi khi cơ thể bạn <em>cảm nhận được</em> — khi hơi thở nhẹ hơn, khi tâm trí yên hơn, khi bạn kết nối lại với chính mình. Đó là điều DEVI thiết kế trong từng workshop.</div>
+  </div>
+
+  <div class="g3">
+    <div class="copy-block">
+      <div class="copy-label">Workshop 1</div>
+      <div class="copy-text">
+        <strong>Hơi thở & Thư giãn Sâu</strong><br>
+        <span style="font-size:11px;color:var(--ink2)">Breathwork · Cơ bản → Nâng cao</span><br><br>
+        Hít thở là thứ duy nhất bạn làm 24/7 — nhưng hầu hết chúng ta đang thở sai. Workshop này dạy bạn dùng hơi thở như một công cụ để giảm lo âu, ngủ ngon và tái lập năng lượng ngay trong buổi đầu tiên.
+      </div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-label">Workshop 2</div>
+      <div class="copy-text">
+        <strong>Ayurveda & Lối sống Thuận Tự Nhiên</strong><br>
+        <span style="font-size:11px;color:var(--ink2)">Kiến thức Ayurveda · Thực hành cá nhân hoá</span><br><br>
+        Khám phá cơ thể bạn qua lăng kính Ayurveda — hệ thống y học cổ đại 5.000 năm tuổi. Học cách ăn, ngủ và chăm sóc bản thân đúng theo thể chất riêng của mình, không phải theo công thức chung.
+      </div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-label">Workshop 3</div>
+      <div class="copy-text">
+        <strong>Sound Healing & Âm thanh Trị liệu</strong><br>
+        <span style="font-size:11px;color:var(--ink2)">Trải nghiệm trực tiếp · 5–10 người/buổi</span><br><br>
+        Âm thanh từ chuông pha lê, trống và nhạc cụ cộng hưởng tác động trực tiếp lên hệ thần kinh — giúp cơ thể thả lỏng ở tầng sâu hơn bất kỳ kỹ thuật thư giãn nào bạn từng thử.
+      </div>
+    </div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-label">Retreat — Chương trình chuyên sâu</div>
+    <div class="copy-text">
+      <strong>Retreat Chuyển hoá — 2 đến 3 ngày</strong><br><br>
+      Dành cho những người đã sẵn sàng cho một bước ngoặt thực sự. Nhỏ và kiểm soát chất lượng tuyệt đối — tối đa 10 người mỗi khoá. Kết hợp yoga, hơi thở, Ayurveda, âm thanh trị liệu và không gian tự nhiên để tạo ra những thay đổi bạn có thể mang về và duy trì trong cuộc sống hằng ngày.<br><br>
+      <em>Nếu workshop là lần đầu bạn "cảm nhận được" — Retreat là lần bạn thực sự thay đổi.</em>
+    </div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-label">Thông điệp phân biệt DEVI với các nơi khác</div>
+    <div class="copy-text">Điều làm workshop DEVI khác biệt không phải là nội dung — mà là <strong>tư vấn trước và hỗ trợ sau mỗi buổi</strong>. Bạn không một mình tìm ra câu trả lời. Chúng tôi đồng hành từ trước khi bắt đầu đến sau khi kết thúc.</div>
+  </div>
+
+  <div class="note"><strong>Lưu ý:</strong> Khi website được cập nhật lịch thực tế, điền thêm: Ngày giờ · Địa điểm · Giá (VNĐ/buổi) · Link đăng ký. Hiện tại có thể để "Đăng ký nhận thông báo" để xây danh sách chờ.</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 6: SẢN PHẨM
+═══════════════════════════════════════════ -->
+<div class="section" id="products">
+  <span class="sec-tag tag-erth">Products · Danh mục Sản phẩm Đợt 01</span>
+  <div class="sec-title">Sản phẩm DEVI — Đợt 01</div>
+  <div class="sec-sub">22 SKU, chia 4 nhóm. Mỗi sản phẩm bên dưới bao gồm: tên hiển thị, mô tả ngắn, câu chuyện nguyên liệu (nếu có), công dụng chính và dung tích.</div>
+
+  <!-- NHÓM 1: SP GIA ĐÌNH -->
+  <div style="font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.1em;margin:20px 0 10px">Nhóm 1 · Sản phẩm Gia đình</div>
+  <div class="g2">
+
+    <div class="prod-card">
+      <span class="prod-tag pt-home">Gia đình</span>
+      <div class="prod-name">Nước rửa chén Thảo mộc DEVI</div>
+      <div class="prod-origin">Việt Nam · 500ml · Chai nhựa nâu</div>
+      <div class="prod-benefits">An toàn cho da mẫn cảm và trẻ em · Rửa sạch chén dĩa hiệu quả · Thân thiện môi trường · Súc được bình sữa</div>
+      <div class="prod-story">Quả bồ hòn được thu mua từ người dân Quảng Trị và Đắk Lắk. Sau khi nấu và ép, chiết xuất được lọc thủ công qua vải — nhiều công đoạn được làm bằng tay, giữ trọn vẹn tinh chất tự nhiên.</div>
+    </div>
+
+    <div class="prod-card">
+      <span class="prod-tag pt-home">Gia đình</span>
+      <div class="prod-name">Nước giặt Tự nhiên DEVI</div>
+      <div class="prod-origin">Việt Nam · 500ml / 2000ml · Chai nhựa nâu / Can trắng</div>
+      <div class="prod-benefits">An toàn cho da mẫn cảm, trẻ em và trẻ sơ sinh · Bảo vệ sợi vải · Thân thiện môi trường · Không chất bảo quản · Glycerin còn nguyên, tốt cho da</div>
+      <div class="prod-story">Dầu dừa Bến Tre trải qua quá trình xà phòng hoá với KOH hơn một tháng — không thể rút ngắn. Từng viên xà phòng được vo thủ công trước khi thành sản phẩm cuối. Tinh dầu cam tự nhiên giúp quần áo thơm tho mà không cần hương liệu tổng hợp.</div>
+    </div>
+
+    <div class="prod-card">
+      <span class="prod-tag pt-home">Gia đình</span>
+      <div class="prod-name">Xịt Sả Chanh DEVI</div>
+      <div class="prod-origin">Việt Nam · 150ml · Chai nhựa nâu</div>
+      <div class="prod-benefits">Xua đuổi muỗi và côn trùng · Khử mùi không gian · Thư giãn · Làm sạch không khí</div>
+      <div class="prod-story">Sả chanh được trồng trên farm, vác qua những đoạn đường dốc và suối về thành phố. Từng cọng sả được rửa sạch, xay nhỏ và chưng cất thủ công. Thành phẩm là nước cất sả nguyên chất kết hợp với tinh dầu sả chanh và tinh dầu cam — đơn giản trên nhãn, nhưng là cả một hành trình từ đất lên tay bạn.
+      <br><span style="font-size:10.5px;color:#7c5828;margin-top:4px;display:block">Lưu ý: Đây là sả chanh (lemongrass) — một loại sả riêng biệt, không phải sả thông thường. Có hoạt chất Citral kháng khuẩn và Geraniol thư giãn, thường dùng trong detox, wellness và spa.</span></div>
+    </div>
+
+    <div class="prod-card">
+      <span class="prod-tag pt-home">Gia đình</span>
+      <div class="prod-name">Sữa rửa tay Thảo mộc DEVI</div>
+      <div class="prod-origin">Việt Nam · 300ml · Chai nhựa nâu</div>
+      <div class="prod-benefits">An toàn cho da tay · Thân thiện môi trường · Hương tinh dầu tự nhiên từ sả chanh, hương nhu, bạc hà, quýt và pơ mu</div>
+      <div class="prod-story">Cách dùng được DEVI thiết kế như một khoảnh khắc nhỏ của sự biết ơn: rửa tay, cảm nhận hương thơm, buông bỏ vướng bận. Thì thầm "Biết ơn, thương lắm" để cảm ơn đôi bàn tay đã làm việc cùng bạn suốt ngày.</div>
+    </div>
+  </div>
+
+  <!-- NHÓM 2: SKINCARE -->
+  <div style="font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.1em;margin:24px 0 10px">Nhóm 2 · Skincare</div>
+  <div class="g3">
+
+    <div class="prod-card">
+      <span class="prod-tag pt-skin">Skincare</span>
+      <div class="prod-name">Nước hoa hồng DEVI</div>
+      <div class="prod-origin">Việt Nam · 120ml · Chai thuỷ tinh nâu</div>
+      <div class="prod-benefits">Làm sạch da · Se khít lỗ chân lông · Sáng da · 100% nước cất hoa hồng cổ Việt Nam</div>
+      <div class="prod-story">Hoa hồng nhung cổ trồng ở miền Bắc — thổ nhưỡng và khí hậu nơi đây tạo nên hương thơm đặc trưng không nơi nào có. Hoa được hái vào buổi sáng sớm, rồi ngay lập tức đem chưng cất để giữ trọn tinh chất.</div>
+    </div>
+
+    <div class="prod-card">
+      <span class="prod-tag pt-skin">Skincare</span>
+      <div class="prod-name">Dầu dưỡng Hoa hồng DEVI</div>
+      <div class="prod-origin">Việt Nam · 15ml · Chai thuỷ tinh nâu</div>
+      <div class="prod-benefits">Dưỡng ẩm · Sáng da · Trẻ hoá · Ngăn sạm · Dầu hạt sachi, mù u, nụ tầm xuân, argan kết hợp chiết xuất hoa hồng và tinh dầu phong lữ</div>
+      <div class="prod-story">Chiết xuất hoa hồng nhập từ Pháp — nguyên liệu có giá 200–300 triệu/lít. Mỗi lần nhập về chỉ một lượng nhỏ. Đây là thứ nguyên liệu mà chỉ khi cầm trên tay mới thực sự hiểu tại sao lại trân quý đến vậy.</div>
+    </div>
+
+    <div class="prod-card">
+      <span class="prod-tag pt-skin">Skincare</span>
+      <div class="prod-name">Son dưỡng môi DEVI</div>
+      <div class="prod-origin">Việt Nam · Dạng thỏi</div>
+      <div class="prod-benefits">Dưỡng ẩm môi · Thành phần: sáp candelilla, carnauba, màu mica tự nhiên từ khoáng, dầu jojoba, mù u, sachi, bơ cacao, bơ shea và tinh dầu bưởi</div>
+    </div>
+  </div>
+
+  <!-- NHÓM 3: SẢN PHẨM KHÁC -->
+  <div style="font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.1em;margin:24px 0 10px">Nhóm 3 · Sản phẩm khác</div>
+  <div class="g3">
+
+    <div class="prod-card">
+      <span class="prod-tag pt-other">Đa năng</span>
+      <div class="prod-name">Dầu dừa DEVI</div>
+      <div class="prod-origin">Việt Nam · 80ml / 350ml</div>
+      <div class="prod-benefits">Dưỡng da · Tóc chắc khoẻ · Chăm sóc răng miệng · 100% ép lạnh ly tâm nhiều lần từ sữa dừa tươi. Dùng được để uống, bôi da, ủ tóc, súc miệng và chăm sóc da em bé.</div>
+      <div class="prod-story">Dừa già trồng ở Bến Tre — xứ sở dừa của Việt Nam. Cơm dừa được nạo và ép lấy sữa dừa tươi, sau đó ly tâm nhiều lần để tách dầu nguyên chất. Không gia nhiệt — giữ nguyên axit lauric và toàn bộ dưỡng chất.</div>
+    </div>
+
+    <div class="prod-card">
+      <span class="prod-tag pt-other">Đa năng</span>
+      <div class="prod-name">Muối đánh răng Tự nhiên DEVI</div>
+      <div class="prod-origin">Việt Nam · 50g · Lọ thuỷ tinh nâu</div>
+      <div class="prod-benefits">Răng chắc khoẻ · An toàn cho trẻ em · Thành phần: muối hầm, dầu dừa ép lạnh, đá vôi, tinh dầu bạc hà, hương nhu và cam</div>
+    </div>
+
+    <div class="prod-card">
+      <span class="prod-tag pt-other">Thảo mộc</span>
+      <div class="prod-name">Hơi Thở Thiên Nhiên<br><em style="font-size:11px">A Breath of Nature</em></div>
+      <div class="prod-origin">Đà Lạt · Bó thảo mộc thủ công · Đang cập nhật dung tích</div>
+      <div class="prod-benefits">
+        Blend 3 loại thảo mộc sấy lạnh thủ công: <strong>Khuynh diệp</strong> (làm sạch năng lượng · kháng khuẩn · reset tâm trí) + <strong>Hương thảo</strong> (tập trung · kích thích trí não) + <strong>Oải hương</strong> (làm dịu hệ thần kinh · giảm stress · cảm giác an toàn).
+        <br><span style="font-size:11px;font-style:italic;color:var(--ink2);margin-top:4px;display:block">Flow trị liệu: Thở lại → Tỉnh lại → Chậm lại.</span>
+      </div>
+      <div class="prod-story">Thu hoạch thủ công tại Đà Lạt vào thời điểm cây đạt hàm lượng tinh dầu cao nhất trong năm. Sấy lạnh 100% ở nhiệt độ thường, giữ nguyên tinh dầu nguyên chất. Sau đó cắt tỉa và cột từng bó bằng sợi chỉ — hoàn toàn làm bằng tay.</div>
+    </div>
+  </div>
+
+  <!-- NHÓM 4: TINH DẦU -->
+  <div style="font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.1em;margin:24px 0 10px">Nhóm 4 · Tinh dầu Tự nhiên DEVI</div>
+  <div class="copy-block">
+    <div class="copy-label">Mô tả nhóm tinh dầu</div>
+    <div class="copy-text">Tất cả tinh dầu DEVI đều là 100% nguyên chất — không pha loãng, không thêm hương liệu tổng hợp. Chai thuỷ tinh nâu 10ml giúp bảo quản tinh dầu khỏi ánh sáng và oxy hoá, giữ nguyên hiệu quả trong suốt 12 tháng.</div>
+  </div>
+  <div class="g3">
+    <div class="prod-card">
+      <span class="prod-tag pt-oil">Tinh dầu · Việt Nam</span>
+      <div class="prod-name">Sả Chanh · Tràm Trà · Vỏ Bưởi · Bạc Hà · Hương Nhu · Pơ Mu</div>
+      <div class="prod-benefits">Nguồn gốc: Việt Nam · 10ml mỗi chai · Thuỷ tinh nâu<br><br>Ứng dụng chính: khuếch tán hương, xịt phòng, lau nhà, pha dầu nền massage, chăm sóc tóc và da, ngâm chân, giải cảm.</div>
+    </div>
+    <div class="prod-card">
+      <span class="prod-tag pt-oil">Tinh dầu · Pháp</span>
+      <div class="prod-name">Hương Thảo · Cam Ngọt · Chanh Vàng · Oải Hương · Phong Lữ</div>
+      <div class="prod-benefits">Nguồn gốc: Pháp · 10ml mỗi chai · Thuỷ tinh nâu<br><br>Nhập khẩu nguyên chất từ Pháp — vùng nguyên liệu tinh dầu hàng đầu thế giới. Hương thanh, nồng độ cao, hiệu quả rõ ràng.</div>
+    </div>
+    <div class="prod-card">
+      <span class="prod-tag pt-oil">Tinh dầu · Blend</span>
+      <div class="prod-name">Tinh dầu Mix — Thanh lăn · Nhỏ giọt</div>
+      <div class="prod-benefits">Thanh lăn 10ml · Nhỏ giọt 15ml · Thuỷ tinh nâu<br><br>Blend được thiết kế theo từng mục đích cụ thể — thư giãn, tập trung, ngủ ngon. Tiện dụng, dễ dùng mọi lúc mọi nơi.</div>
+    </div>
+  </div>
+
+  <div class="note"><strong>Ghi chú sản phẩm:</strong> Giá bán cụ thể đang được cập nhật (ngoại trừ Son dưỡng môi: 120.000đ/thỏi đã xác nhận). Khi có giá đầy đủ, bổ sung vào từng card sản phẩm.</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 7: TESTIMONIALS
+═══════════════════════════════════════════ -->
+<div class="section" id="testimonials">
+  <span class="sec-tag tag-grn">Testimonials · Đánh giá từ khách hàng</span>
+  <div class="sec-title">Đánh giá từ Khách hàng</div>
+  <div class="sec-sub">Đây là phần quan trọng nhất trong marketing của DEVI. Không ai tin quảng cáo — nhưng họ tin người thật nói chuyện thật. Cung cấp framework để thu thập testimonial đúng cách.</div>
+
+  <div class="copy-block">
+    <div class="copy-label">Tiêu đề section</div>
+    <div class="copy-text headline">Họ Không Đọc Mô Tả —<br>Họ Cảm Nhận Được Sự Khác Biệt</div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-label">Template câu hỏi thu thập testimonial (3 câu hỏi gợi ý)</div>
+    <div class="copy-text">
+      <strong>1.</strong> Bạn đang gặp vấn đề gì (hoặc đang tìm kiếm điều gì) trước khi đến với DEVI?<br>
+      <strong>2.</strong> Điều gì bạn cảm nhận được ngay sau lần đầu dùng sản phẩm / tham gia workshop?<br>
+      <strong>3.</strong> DEVI đã thay đổi thói quen hay suy nghĩ của bạn như thế nào?
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="copy-block" style="background:var(--grn-lt);border-color:#b8d9c7">
+      <div class="copy-label">Testimonial placeholder 1</div>
+      <div class="copy-text" style="font-style:italic;font-size:13px">"[Câu chuyện thật từ khách hàng đầu tiên — sẽ được điền sau khi có trải nghiệm thực tế]"</div>
+      <div style="font-size:11px;color:var(--ink2);margin-top:8px">— Tên · Nghề nghiệp · TP.HCM</div>
+    </div>
+    <div class="copy-block" style="background:var(--erth-lt);border-color:#d4b08a">
+      <div class="copy-label">Testimonial placeholder 2</div>
+      <div class="copy-text" style="font-style:italic;font-size:13px">"[Câu chuyện thật từ người tham gia workshop đầu tiên]"</div>
+      <div style="font-size:11px;color:var(--ink2);margin-top:8px">— Tên · Nghề nghiệp · Hà Nội</div>
+    </div>
+    <div class="copy-block" style="background:#f5e8ec;border-color:#d4a0b0">
+      <div class="copy-label">Testimonial placeholder 3</div>
+      <div class="copy-text" style="font-style:italic;font-size:13px">"[Câu chuyện về sự thay đổi sau Retreat hoặc dùng sản phẩm liên tục]"</div>
+      <div style="font-size:11px;color:var(--ink2);margin-top:8px">— Tên · Nghề nghiệp · Đà Nẵng</div>
+    </div>
+  </div>
+
+  <div class="note"><strong>Ưu tiên số 1:</strong> Thu thập testimonial thật ngay từ những khách hàng đầu tiên. Không cần ảnh đẹp, không cần chỉnh sửa nhiều — câu chuyện thật, ngôn ngữ thật là thứ thuyết phục nhất.</div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 8: FAQ
+═══════════════════════════════════════════ -->
+<div class="section" id="faq">
+  <span class="sec-tag tag-neutral">FAQ · Câu hỏi thường gặp</span>
+  <div class="sec-title">Câu hỏi thường gặp</div>
+  <div class="sec-sub">6 câu hỏi tương ứng với 6 FAQ accordion trên website. Được viết để giải quyết rào cản mua hàng thực tế của khách.</div>
+
+  <div class="g2">
+    <div class="copy-block">
+      <div class="copy-label">FAQ 1</div>
+      <div class="copy-text"><strong>Sản phẩm DEVI có thực sự "thuần tự nhiên" không — hay chỉ là marketing?</strong><br><br>Tất cả sản phẩm DEVI đều có danh sách thành phần đầy đủ và nguồn gốc nguyên liệu cụ thể — không phải khái niệm chung chung. Bồ hòn từ Quảng Trị, dầu dừa từ Bến Tre, tinh dầu nguyên chất không pha loãng. Chúng tôi không dùng từ "tự nhiên" như một label marketing — chúng tôi có thể chỉ rõ từng nguyên liệu đến từ đâu.</div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-label">FAQ 2</div>
+      <div class="copy-text"><strong>Tôi có da nhạy cảm / dị ứng — dùng sản phẩm DEVI có an toàn không?</strong><br><br>Các sản phẩm gia đình và chăm sóc cá nhân của DEVI (nước rửa chén, nước giặt, sữa rửa tay) được thiết kế đặc biệt an toàn cho da mẫn cảm và trẻ em. Thành phần được công bố đầy đủ. Nếu bạn có dị ứng cụ thể, hãy liên hệ trực tiếp với chúng tôi — chúng tôi sẽ tư vấn sản phẩm phù hợp nhất.</div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-label">FAQ 3</div>
+      <div class="copy-text"><strong>Workshop dành cho ai? Tôi chưa biết gì về yoga hay Ayurveda có được không?</strong><br><br>Hoàn toàn được. Workshop của DEVI không yêu cầu kiến thức nền. Chúng tôi thiết kế buổi học để bạn <em>cảm nhận được sự thay đổi ngay trong buổi đầu</em> — dù bạn chưa bao giờ ngồi thiền hay biết Ayurveda là gì. Điều duy nhất bạn cần mang theo là sự sẵn sàng.</div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-label">FAQ 4</div>
+      <div class="copy-text"><strong>Tại sao sản phẩm DEVI có giá cao hơn sản phẩm thông thường?</strong><br><br>Vì chi phí thực của chúng tôi khác. Chiết xuất hoa hồng nhập từ Pháp có giá 200–300 triệu/lít. Bồ hòn được lọc thủ công. Tinh dầu không pha loãng. Quy trình xà phòng hoá mất hơn một tháng. Đây không phải giá của packaging hay marketing — đây là giá của nguyên liệu thật và quy trình thật.</div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-label">FAQ 5</div>
+      <div class="copy-text"><strong>DEVI có ship toàn quốc không? Tôi không ở TP.HCM.</strong><br><br>[Điền thông tin giao hàng thực tế khi xác nhận — hiện để trống để bổ sung sau]</div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-label">FAQ 6</div>
+      <div class="copy-text"><strong>Làm sao tôi biết workshop có phù hợp với mình trước khi đăng ký?</strong><br><br>Liên hệ với chúng tôi trước — đây là bước chúng tôi luôn khuyến khích. Prema và Vinayaki sẽ dành thời gian trao đổi với bạn về những gì bạn đang tìm kiếm, để đảm bảo bạn tham gia đúng chương trình phù hợp nhất. Chúng tôi không muốn bạn đăng ký một thứ không phải thứ bạn cần.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 9: CTA / FOOTER
+═══════════════════════════════════════════ -->
+<div class="section" id="cta">
+  <span class="sec-tag tag-grn">CTA · Footer · Thông tin liên hệ</span>
+  <div class="sec-title">CTA & Footer</div>
+
+  <div class="copy-block">
+    <div class="copy-label">CTA Section cuối trang</div>
+    <div class="copy-text headline">Bắt đầu từ Một Thứ Nhỏ —<br>Thay đổi từ Bên Trong Ra</div>
+    <div class="copy-text" style="margin-top:10px">Bạn không cần phải thay đổi tất cả mọi thứ trong một ngày. Một chai nước rửa chén không hoá chất, một buổi hít thở có ý thức, một bước nhỏ đặt bạn gần hơn với lối sống bạn thực sự muốn sống. DEVI ở đây để đồng hành cùng bạn trong từng bước đó.</div>
+    <div style="margin-top:14px">
+      <strong>CTA chính:</strong> Xem Sản phẩm &nbsp;|&nbsp; <strong>CTA phụ:</strong> Đăng ký Workshop
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="copy-block">
+      <div class="copy-label">Instagram Bio / Social Caption</div>
+      <div class="copy-text">Hệ sinh thái sống lành — từ nguyên liệu có địa chỉ đến sự chuyển hoá thật sự. 🌿<br>Sản phẩm · Workshop · Retreat · Cộng đồng<br>Liên hệ: [email/DM]</div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-label">Footer tagline</div>
+      <div class="copy-text italic">DEVI Natural Living — Thuận Tự Nhiên, Sống Có Ý Thức.</div>
+    </div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-label">Thông tin cần bổ sung vào Footer</div>
+    <div class="copy-text">
+      ☐ Địa chỉ / khu vực hoạt động<br>
+      ☐ Số điện thoại liên hệ<br>
+      ☐ Email chính thức<br>
+      ☐ Link Facebook · Instagram · TikTok<br>
+      ☐ Chính sách đổi trả<br>
+      ☐ Chính sách bảo mật
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:0"><strong>Các phần content chưa có dữ liệu cần bổ sung:</strong> Giá bán chi tiết (tất cả SKU ngoại trừ son môi) · Lịch workshop cụ thể · Thông tin giao hàng · Ảnh sản phẩm thực tế · Ảnh từ farm/nguồn nguyên liệu · Background đầy đủ của 2 Founders · Testimonial từ khách hàng thật.</div>
+</div>
+
+</body>
+</html>
